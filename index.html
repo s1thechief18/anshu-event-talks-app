@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks Event</title>
+    <style>
+        body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f6;
+    color: #333;
+}
+.container {
+    max-width: 960px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+header {
+    text-align: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 20px;
+}
+header h1 {
+    color: #2c3e50;
+    margin: 0 0 10px 0;
+    font-size: 2.5em;
+}
+header p {
+    color: #7f8c8d;
+    font-size: 1.1em;
+}
+h2 {
+    color: #2c3e50;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+    margin-top: 30px;
+    font-size: 2em;
+}
+.search-bar {
+    margin-bottom: 20px;
+    text-align: center;
+}
+.search-bar input[type="text"] {
+    width: 80%;
+    max-width: 400px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 1em;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+.talk-card, .break-card {
+    background-color: #fdfdfd;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    padding: 15px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.talk-card h3 {
+    color: #3498db;
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 1.5em;
+}
+.talk-card p {
+    margin: 5px 0;
+}
+.talk-card .time, .break-card .time {
+    font-weight: bold;
+    color: #555;
+    font-size: 0.95em;
+}
+.talk-card .speakers {
+    font-style: italic;
+    color: #666;
+    font-size: 0.9em;
+}
+.talk-card .categories span {
+    display: inline-block;
+    background-color: #ecf0f1;
+    color: #7f8c8d;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 0.8em;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+.talk-card .description {
+    margin-top: 10px;
+    color: #555;
+    font-size: 0.9em;
+}
+.break-card {
+    background-color: #dbe9f6;
+    border-color: #a7d3f2;
+    text-align: center;
+    padding: 20px;
+}
+.break-card h3 {
+    color: #2980b9;
+    margin: 0;
+    font-size: 1.8em;
+}
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    color: #7f8c8d;
+    font-size: 0.9em;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        padding: 15px;
+    }
+    header h1 {
+        font-size: 2em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    .search-bar input[type="text"] {
+        width: 95%;
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Tech Talks 2026</h1>
+            <p>A day of insightful technical discussions.</p>
+        </header>
+
+        <main>
+            <section class="schedule-section">
+                <h2>Event Schedule</h2>
+                <div class="search-bar">
+                    <input type="text" id="categorySearch" placeholder="Search by category (e.g., AI, Node.js)">
+                </div>
+                <div id="schedule">
+                    <!-- Schedule will be rendered here by JavaScript -->
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Tech Talks. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const scheduleContainer = document.getElementById('schedule');
+    const searchInput = document.getElementById('categorySearch');
+    const scheduleData = [
+  {
+    "type": "talk",
+    "title": "The Future of AI in Healthcare",
+    "speakers": [
+      "Dr. Anya Sharma",
+      "Prof. Ben Carter"
+    ],
+    "categories": [
+      "AI",
+      "Healthcare",
+      "Innovation"
+    ],
+    "duration": 60,
+    "description": "Explore cutting-cutting-edge applications of artificial intelligence in diagnosing diseases, personalizing treatments, and improving patient outcomes.",
+    "startTime": "10:00 AM",
+    "endTime": "11:00 AM"
+  },
+  {
+    "type": "talk",
+    "title": "Quantum Computing: Beyond the Hype",
+    "speakers": [
+      "Dr. Lena Petrova"
+    ],
+    "categories": [
+      "Quantum",
+      "Technology",
+      "Future"
+    ],
+    "duration": 60,
+    "description": "A deep dive into the practicalities and potential of quantum computing, separating realistic applications from speculative claims.",
+    "startTime": "11:10 AM",
+    "endTime": "12:10 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Sustainable Software Engineering Practices",
+    "speakers": [
+      "Mr. Carlos Rivera"
+    ],
+    "categories": [
+      "Sustainability",
+      "Software Development",
+      "Ethics"
+    ],
+    "duration": 60,
+    "description": "Learn how to build software with a focus on environmental impact, energy efficiency, and long-term maintainability.",
+    "startTime": "12:20 PM",
+    "endTime": "01:20 PM"
+  },
+  {
+    "type": "break",
+    "title": "Lunch Break",
+    "startTime": "01:20 PM",
+    "endTime": "02:20 PM",
+    "duration": 60
+  },
+  {
+    "type": "talk",
+    "title": "Cybersecurity in the Age of Remote Work",
+    "speakers": [
+      "Ms. Emily White"
+    ],
+    "categories": [
+      "Cybersecurity",
+      "Remote Work",
+      "Networking"
+    ],
+    "duration": 60,
+    "description": "Understand the new challenges and best practices for securing data and systems in a distributed workforce environment.",
+    "startTime": "02:30 PM",
+    "endTime": "03:30 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Building Scalable Microservices with Node.js",
+    "speakers": [
+      "Mr. David Kim",
+      "Ms. Sarah Lee"
+    ],
+    "categories": [
+      "Node.js",
+      "Microservices",
+      "Backend"
+    ],
+    "duration": 60,
+    "description": "A practical guide to designing and implementing robust, scalable microservices architectures using Node.js.",
+    "startTime": "03:40 PM",
+    "endTime": "04:40 PM"
+  },
+  {
+    "type": "talk",
+    "title": "Demystifying Blockchain: Beyond Cryptocurrencies",
+    "speakers": [
+      "Dr. Sophia Chen"
+    ],
+    "categories": [
+      "Blockchain",
+      "Distributed Systems",
+      "Finance"
+    ],
+    "duration": 60,
+    "description": "Uncover the fundamental principles of blockchain technology and its applications in various industries beyond digital currencies.",
+    "startTime": "04:50 PM",
+    "endTime": "05:50 PM"
+  }
+]; for injected data
+
+    function renderSchedule(data) {
+        scheduleContainer.innerHTML = ''; // Clear previous content
+        data.forEach(item => {
+            let cardHtml = '';
+            if (item.type === 'talk') {
+                cardHtml = `
+                    <div class="talk-card">
+                        <p class="time">${item.startTime} - ${item.endTime}</p>
+                        <h3>${item.title}</h3>
+                        <p class="speakers">Speakers: ${item.speakers.join(', ')}</p>
+                        <p class="categories">
+                            ${item.categories.map(cat => `<span>${cat}</span>`).join('')}
+                        </p>
+                        <p class="description">${item.description}</p>
+                    </div>
+                `;
+            } else if (item.type === 'break') {
+                cardHtml = `
+                    <div class="break-card">
+                        <p class="time">${item.startTime} - ${item.endTime}</p>
+                        <h3>${item.title}</h3>
+                    </div>
+                `;
+            }
+            scheduleContainer.innerHTML += cardHtml;
+        });
+    }
+
+    function filterSchedule() {
+        const searchTerm = searchInput.value.toLowerCase();
+        const filtered = scheduleData.filter(item => {
+            if (item.type === 'talk') {
+                return item.categories.some(cat => cat.toLowerCase().includes(searchTerm));
+            }
+            return true; // Always show breaks
+        });
+        renderSchedule(filtered);
+    }
+
+    searchInput.addEventListener('keyup', filterSchedule);
+    searchInput.addEventListener('change', filterSchedule); // For clearing with X button in some browsers
+
+    // Initial render
+    renderSchedule(scheduleData);
+});
+
+    </script>
+</body>
+</html>
